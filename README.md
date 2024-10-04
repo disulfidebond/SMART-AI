@@ -30,3 +30,15 @@ Libraries:
 3) PyTorch > 1.13
 4) pandas
 5) NumPy
+
+### Original Model Development and Validation:
+- [https://pubmed.ncbi.nlm.nih.gov/35623797/](https://pubmed.ncbi.nlm.nih.gov/35623797/)
+- [https://pubmed.ncbi.nlm.nih.gov/33731210/](https://pubmed.ncbi.nlm.nih.gov/33731210/)
+- [https://pubmed.ncbi.nlm.nih.gov/32349766/](https://pubmed.ncbi.nlm.nih.gov/32349766/)
+
+### Bias and Fairness Evaluation:
+- [https://pubmed.ncbi.nlm.nih.gov/34383925/](https://pubmed.ncbi.nlm.nih.gov/34383925/)
+
+### Protocol for Real-Time Deployment in the Electronic Health Record:
+- [https://pubmed.ncbi.nlm.nih.gov/37079367/](https://pubmed.ncbi.nlm.nih.gov/37079367/)
+
