@@ -11,6 +11,8 @@ cTAKES:
 
 Download cTAKES from https://ctakes.apache.org/downloads.cgi cTAKES comes with a default dictionary. Our dictionary consists of rxnorms and snomedCT, but the default dictionary also works well. Process the input data, first 24hr of clinical notes, using cTAKES to create xmi files. The xmi files will contain concept unique identifiers (CUIS) extracted to create a .txt file. Finally, the .txt file will be input into the model.
 
+For step-by-step instructions on how to run cTAKES, please follow our supplementary Git repo: https://git.doit.wisc.edu/smph-public/dom/uw-icu-data-science-lab-public/ctakes_processing
+
 Model:
 
 The model can run in a batch of patients data or just a single patient file. Keep the data inside an arbitrary folder with cuis for each patient in a .txt file in both cases. Provide the directory to this dataset in the config file.
