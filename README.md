@@ -44,3 +44,6 @@ Libraries:
 ### Protocol for Real-Time Deployment in the Electronic Health Record:
 - [https://pubmed.ncbi.nlm.nih.gov/37079367/](https://pubmed.ncbi.nlm.nih.gov/37079367/)
 
+### Outcomes and Cost-Effectiveness for AI Screener to identify patients at risk for Opioid Use Disorder:
+- [https://pubmed.ncbi.nlm.nih.gov/37079367/](https://pubmed.ncbi.nlm.nih.gov/40181180/)
+
