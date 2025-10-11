@@ -50,7 +50,11 @@ def getHSP(x):
     x = x[len(x) - 1]
     return x[:-4]
 
-l = [filename for filename in glob.glob(cfg.get('data','loc') + "*.txt")]
+inputDir = cfg.get('data','loc')
+if not str(inputDir).endswith('/'):
+    inputDir += '/'
+
+l = [filename for filename in glob.glob(inputDir + "*.txt")]
 
 data_df = pd.DataFrame({"FILENAME":l,"CUIS":l})
 data_df["FILENAME"] = data_df.FILENAME.apply(lambda x: getHSP(x))
