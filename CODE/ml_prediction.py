@@ -134,7 +134,7 @@ data_df["OPIOID_PRED"] = data_df["OPIOID_PROB"].apply(lambda x: getPred(x, cfg.g
 
 data_df["NON_OPIOID_PRED"] = data_df["NON_OPIOID_PROB"].apply(lambda x: getPred(x, cfg.get('args','nopi_cut')))
 
-data_df = data_df.drop("CUIS", 1)
+data_df = data_df.drop("CUIS", axis=1)
 
 data_df.to_csv("ML_Substance_Misuse_Prediction_Result.csv", sep=",", index=False)
 print("Result output complete...")
