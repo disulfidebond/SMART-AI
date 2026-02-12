@@ -29,7 +29,11 @@ with open(cfg.get('model','config_pickle'), 'rb') as handle:
 
 model = BagOfEmbeddings(input_vocab_size=config['input_vocab_size'],output_vocab_size=config['output_vocab_size'],embed_dim=config['embed_dim'],hidden_units=config['hidden_units'],dropout_rate=config['dropout_rate'],out_size=config['out_size'],stride=config['out_size'],kernel=config['kernel'],save_config=False)
 
-state_dict = torch.load(cfg.get('model','model_file'))
+state_dict = None
+if torch.cuda.is_available():
+    state_dict = torch.load(cfg.get('model','model_file'))
+else:
+    state_dict = torch.load(cfg.get('model','model_file'), map_location=torch.device('cpu'))
 
 new_state_dict = OrderedDict()
 for k, v in state_dict.items():
@@ -136,7 +140,7 @@ data_df["NON_OPIOID_PRED"] = data_df["NON_OPIOID_PROB"].apply(lambda x: getPred(
 
 data_df = data_df.drop("CUIS", axis=1)
 
-data_df.to_csv("ML_Substance_Misuse_Prediction_Result.csv", sep=",", index=False)
+data_df.to_csv("/output/ML_Substance_Misuse_Prediction_Result.csv", sep=",", index=False)
 print("Result output complete...")
 
-print("Thank you for using our multi label substance misuse machine learning model, the output is saved in the same directory")
+print("Thank you for using our multi label substance misuse machine learning model.\n\nThe output is saved in the specified output directory.")
