@@ -74,7 +74,6 @@ def formatting_workflow(mIndices, df, outpath_prefix):
         except TypeError as e:
             print(f"Error with CUI parsing at index {mIndices[idx]}, skipping\n")
             print(f"Error text: {e}")
-            print(list_CUIs[620:626])
             continue
         outList.append((outPath, outString))
         with open(outPath, 'w') as fWrite:
