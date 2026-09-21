@@ -5,7 +5,7 @@
 
 This is the public project site for the SMART-AI program. It holds released models, code, implementation playbooks, and the team wiki (governance, working groups, meeting minutes, publications). Project-management issues that contain budget or effort detail live in a separate private project. Nothing in this repository contains protected health information.
 
-- **Wiki:** [Home](../../wikis/home) · [Governance](../../wikis/Governance) · [Working groups](../../wikis/Working-Groups) · [Meetings](../../wikis/Meetings) · [Data and regulatory](../../wikis/Data-and-Regulatory) · [Publications](../../wikis/Publications)
+- **Wiki:** [Home](https://git.doit.wisc.edu/smph-public/dom/uw-icu-data-science-lab-public/smart-ai/-/wikis/home) · [Governance](https://git.doit.wisc.edu/smph-public/dom/uw-icu-data-science-lab-public/smart-ai/-/wikis/home/Governance#governance) · [Working groups](https://git.doit.wisc.edu/smph-public/dom/uw-icu-data-science-lab-public/smart-ai/-/wikis/home/Working-Groups) · [Meetings](../../wikis/Meetings) · [Data and regulatory](../../wikis/Data-and-Regulatory) · [Publications](../../wikis/Publications)
 - **NIH RePORTER:** https://reporter.nih.gov/search/a-GPJrfHQUaCMzRHmViT2Q/project-details/11455604
 - **Lab:** UW ICU Data Science Lab, Department of Medicine, UW School of Medicine and Public Health
 
