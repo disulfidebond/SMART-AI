@@ -257,6 +257,82 @@ Exact commands are in Appendix A (Azure CLI and Portal for every step).
    identity, and can't read any keys.
 7. A test budget alert reaches you.
 
+
+### 9. Architecture decision records (ADRs)
+- **What an ADR is:** a one-page file in `docs/adr/` that records one technical decision,
+  the options considered, and why (format and process in Q3).
+- **How they differ from D1–D8:** D1–D8 are setup decisions for you, made before
+  Sprint 0. ADRs are design decisions the team makes together during Sprint 0 and keeps
+  in the repo.
+- **Why these three come first:** Sprint 1 fixes the interfaces so both companies can build
+  in parallel against stubs. Each of the three changes those interfaces, so all three must
+  be "Accepted" before Sprint 1 starts.
+- **Status at a glance:**
+
+  | ADR | Topic | Status |
+  |---|---|---|
+  | ADR-001 | How the orchestrator runs the other agents | **Accepted** (2026-12-07): option B, tool-calling orchestrator |
+  | ADR-002 | SUD case schema (`CaseContext`) | **Open**: needs discussion in Sprint 0 |
+  | ADR-003 | Model per role | **Open**: needs discussion in Sprint 0 |
+
+- **ADR-002 and ADR-003 below show:** the question, the points to discuss, a starting
+  proposal to open the discussion (not a decision), who drafts it, and who signs off.
+
+**ADR-002: The SUD case schema (`CaseContext`)**
+- **Status:** **Open, needs discussion** in Sprint 0 with both companies and the
+  specialist.
+- **Question:** what data passes between the agents, and exactly what each agent must
+  return? This replaces the ICU `NoteContext` and `GeneratedICUNoteBase` (section 3).
+- **Starting fields:** `ed_note`, `screen`, `ehr_evidence`, `diagnosis`,
+  `guideline_excerpts`, `plan`, `judge_scores`.
+- **What the ADR must settle:**
+  - each agent's output: e.g. `screen` = result (positive / negative / indeterminate),
+    substances and verbatim quotes; `diagnosis` = DSM-5-TR criteria met per substance and
+    severity (mild / moderate / severe), with evidence;
+  - one citation format for note quotes and FHIR resources;
+  - one set of status values for every agent: ok, skipped, error, timeout;
+  - which fields may contain PHI and must never be logged;
+  - how the schema is versioned when it changes.
+  - **Raised by ADR-001 (tool-calling):**
+    - what each tool takes as input. Today's tools take one free-text `question`; the SUD
+      agents may need structured input instead;
+    - whether agents write structured results into a shared case state that the next
+      tool reads, or return text into the orchestrator's conversation. Shared state
+      avoids the orchestrator paraphrasing or dropping evidence between agents, and keeps
+      less note text in its context;
+    - that citations in the final plan point to the original evidence, not to the
+      orchestrator's restatement of it.
+- **Starting proposal (for discussion):** the fields above, Pydantic models, a
+  `schema_version`, the four startup checks from the existing contract, and structured
+  results kept in shared case state.
+- **Drafted by:** your lab (platform owner). **Sign-off:** both tech leads (they code
+  against it) and the specialist (clinical fields).
+
+**ADR-003: Which model each agent uses**
+- **Status:** **Open, needs discussion** in Sprint 0.
+- **Question:** which Azure OpenAI or Foundry model serves each role, and does the judge
+  use a different model family from the planner?
+- **Starting proposal:** three deployments (section 6): `sud-reasoner` (orchestrator,
+  diagnostic, planning), `sud-retrieval` (screener, EHR retrieval, guidelines),
+  `sud-judge` (judge).
+- **What the ADR must settle:**
+  - the model and version behind each deployment, chosen from what the UW tenant and
+    region offer;
+  - whether the judge comes from a different model family, to reduce its tendency to
+    favour text written in its own style;
+  - pinned model versions, so evaluation results stay comparable between sprints;
+  - keeping the existing rule that the judge never falls back to the cheaper model;
+  - that changing a model later needs a new ADR and an evaluation re-run;
+  - **raised by ADR-001:** the orchestrator's model must call tools reliably (correct
+    tool choice and arguments, stopping when done). Test candidates on this, not only on
+    answer quality.
+- **Starting proposal (for discussion):** accept the three deployments in Sprint 0 with provisional
+  models, then confirm or replace them with a superseding ADR after the v0 test set runs
+  in Sprint 1.
+- **Drafted by:** Company B (reasoning and judge workstream). **Sign-off:** you and both
+  tech leads.
+
+
 ## Appendix A: Azure steps (CLI and Portal)
 ```bash
 TENANT=<tenant id>; SUB=<subscription id>; LOC=<region with the models you need>
